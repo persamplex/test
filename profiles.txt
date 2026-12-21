@@ -1,0 +1,3 @@
+# Public file. One VLESS link per line. Replace these fictional examples.
+vless://00000000-0000-4000-8000-000000000001@one.example.invalid:443?security=tls&type=tcp#Demo%201
+vless://00000000-0000-4000-8000-000000000002@two.example.invalid:443?security=tls&type=tcp#Demo%202
