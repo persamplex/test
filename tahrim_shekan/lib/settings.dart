@@ -68,8 +68,8 @@ class _SettingsState extends State<Settings> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.dns_outlined),
-              title: Text(current.host, overflow: TextOverflow.ellipsis),
-              subtitle: Text(current.protocol),
+              title: Text(current.name, overflow: TextOverflow.ellipsis),
+
               trailing: IconButton(
                 tooltip: 'حذف کانفیگ',
                 icon: const Icon(Icons.delete_outline),

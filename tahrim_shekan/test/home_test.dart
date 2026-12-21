@@ -22,10 +22,12 @@ void main() {
         calls.add(call.method);
         return call.method == 'requestPermission' ? false : null;
       });
-      await tester.pumpWidget(const TahrimApp());
+      await tester.pumpWidget(
+        TahrimApp(fetch: () async => 'vless://demo@host.invalid:443#Sample'),
+      );
       await tester.pumpAndSettle();
       expect(find.byType(TextField), findsNothing);
-      await tester.tap(find.byIcon(Icons.power_settings_new_rounded));
+      await tester.tap(find.byIcon(Icons.settings_outlined));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byType(TextField),
@@ -33,7 +35,8 @@ void main() {
       );
       await tester.tap(find.text('ذخیره کانفیگ'));
       await tester.pumpAndSettle();
-      expect(find.text('example.org'), findsOneWidget);
+      expect(find.text('example.org'), findsNothing);
+      expect(find.text('پروفایل 1'), findsOneWidget);
       await tester.tap(find.byIcon(Icons.power_settings_new_rounded));
       await tester.pumpAndSettle();
       expect(calls, ['initializeV2Ray', 'requestPermission']);
